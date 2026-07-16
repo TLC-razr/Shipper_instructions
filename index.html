@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Организационная структура — Таможенно-экспедиторский отдел | ООО «ТЛЦ»</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=PT+Sans:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'PT Serif', Georgia, serif;
+    font-size: 14pt;
+    color: #1a1a1a;
+    background: #f4f4f4;
+    padding: 20px;
+  }
+
+  .page {
+    max-width: 1400px;
+    margin: 20px auto;
+    background: #fff;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.15);
+    padding: 40px 50px;
+    border-radius: 8px;
+  }
+
+  .process-page {
+    margin-top: 40px;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .doc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #094B9F;
+    padding-bottom: 16px;
+    margin-bottom: 30px;
+  }
+
+  .doc-header-logo { display: flex; align-items: center; gap: 14px; }
+
+  .company-tlc {
+    font-family: 'PT Sans', sans-serif;
+    font-size: 28pt;
+    font-weight: 700;
+    color: #094B9F;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .company-full {
+    font-family: 'PT Sans', sans-serif;
+    font-size: 9pt;
+    color: #5381BC;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+  }
+
+  .doc-header-meta {
+    text-align: right;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 10pt;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  h1.doc-main-title {
+    font-family: 'PT Serif', serif;
+    font-size: 22pt;
+    font-weight: 700;
+    color: #094B9F;
+    text-align: center;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  h2.doc-subtitle {
+    font-family: 'PT Serif', serif;
+    font-size: 14pt;
+    font-weight: 400;
+    color: #444;
+    text-align: center;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  /* ─── ОРГ-СХЕМА ─── */
+  .org-chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 20px 0;
+  }
+
+  .org-level {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+    width: 100%;
+  }
+
+  .org-node {
+    background: #fff;
+    border: 2px solid #094B9F;
+    border-radius: 8px;
+    padding: 14px 18px;
+    min-width: 220px;
+    max-width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(9, 75, 159, 0.10);
+    font-family: 'PT Sans', sans-serif;
+    position: relative;
+    z-index: 2;
+  }
+
+  .org-node.top {
+    background: linear-gradient(135deg, #094B9F 0%, #5381BC 100%);
+    color: #fff;
+    border: none;
+    min-width: 340px;
+  }
+
+  .org-node.dept-head {
+    background: #094B9F;
+    color: #fff;
+    border-color: #094B9F;
+    min-width: 340px;
+  }
+
+  .org-node.sub-dept {
+    background: #f0f5fc;
+    border-color: #5381BC;
+    min-width: 240px;
+  }
+
+  .org-node.sub-sub-dept {
+    background: #fff8e8;
+    border-color: #d0a054;
+    min-width: 240px;
+  }
+
+  .node-title {
+    font-weight: 700;
+    font-size: 12pt;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .node-role {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+
+  .node-head {
+    font-size: 10pt;
+    font-style: italic;
+    opacity: 0.9;
+  }
+
+  .node-function {
+    font-size: 9pt;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(0,0,0,0.15);
+    line-height: 1.4;
+    text-align: left;
+    color: #444;
+  }
+
+  .org-node.top .node-function,
+  .org-node.dept-head .node-function {
+    border-top-color: rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* Блок сотрудников внутри узла */
+  .node-staff {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(0,0,0,0.15);
+    font-size: 9pt;
+    text-align: left;
+    color: #1a1a1a;
+    font-family: 'PT Sans', sans-serif;
+  }
+
+  .node-staff-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #094B9F;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+
+  .org-node.sub-sub-dept .node-staff-title {
+    color: #a06810;
+  }
+
+  .node-staff ul {
+    margin: 0;
+    padding-left: 14px;
+    list-style: disc;
+  }
+
+  .node-staff li {
+    line-height: 1.35;
+    margin-bottom: 2px;
+  }
+
+  /* ─── ЛИНИИ ─── */
+  .connector-v {
+    width: 2px;
+    height: 30px;
+    background: #094B9F;
+    margin: 0 auto;
+  }
+
+  .connector-h-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 30px;
+  }
+
+  .connector-h {
+    position: absolute;
+    top: 0;
+    height: 2px;
+    background: #094B9F;
+  }
+
+  .connector-drop {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 30px;
+    background: #094B9F;
+  }
+
+  /* Легенда */
+  .legend {
+    margin-top: 40px;
+    padding: 20px;
+    background: #f7f9fd;
+    border-radius: 6px;
+    border-left: 4px solid #094B9F;
+    font-family: 'PT Sans', sans-serif;
+  }
+
+  .legend h3 {
+    font-size: 13pt;
+    color: #094B9F;
+    margin-bottom: 12px;
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10pt;
+  }
+
+  .legend-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 2px solid;
+  }
+
+  /* Описание процессов */
+  .process-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid #e8eef5;
+  }
+
+  .process-section h3 {
+    font-family: 'PT Sans', sans-serif;
+    font-size: 13pt;
+    color: #fff;
+    background: #094B9F;
+    padding: 8px 14px;
+    margin: 22px 0 12px 0;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .process-section p,
+  .process-section li {
+    font-family: 'PT Serif', serif;
+    font-size: 11pt;
+    line-height: 1.7;
+    color: #1a1a1a;
+  }
+
+  .process-section ol,
+  .process-section ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+  }
+
+  .process-section li { margin-bottom: 6px; }
+
+  .doc-footer {
+    text-align: center;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 9pt;
+    color: #aaa;
+    border-top: 1px solid #e8eef5;
+    padding-top: 12px;
+    margin-top: 30px;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { margin: 0; box-shadow: none; max-width: none; }
+  }
+
+  @media (max-width: 900px) {
+    .org-level { flex-direction: column; align-items: center; }
+    .org-node { max-width: 90%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="doc-header">
+    <div class="doc-header-logo">
+      <img src="https://t-lc.ru/local/templates/tlc/images/logo-new.svg" alt="ТЛЦ" style="height:54px" onerror="this.style.display='none'">
+      <div>
+        <div class="company-tlc">ТЛЦ</div>
+        <div class="company-full">Транспортно-Логистический Центр</div>
+      </div>
+    </div>
+    <div class="doc-header-meta">
+      Организационная структура<br>
+      Редакция от 03.07.2026<br>
+      г. Санкт-Петербург
+    </div>
+  </div>
+
+  <h1 class="doc-main-title">Таможенно-экспедиторский отдел</h1>
+  <h2 class="doc-subtitle">Организационная структура и подчинённость</h2>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ОРГ-СХЕМА
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="org-chart">
+
+    <!-- Уровень 1: Генеральный директор -->
+    <div class="org-level">
+      <div class="org-node top">
+        <div class="node-role">Уровень 1</div>
+        <div class="node-title">Генеральный директор</div>
+        <div class="node-head">Курицын Дмитрий</div>
+      </div>
+    </div>
+
+    <div class="connector-v"></div>
+
+    <!-- Уровень 2: Исполнительный директор -->
+    <div class="org-level">
+      <div class="org-node top">
+        <div class="node-role">Уровень 2 — прямое подчинение</div>
+        <div class="node-title">Исполнительный директор</div>
+        <div class="node-head">Кузнецов Дмитрий</div>
+      </div>
+    </div>
+
+    <div class="connector-v"></div>
+
+    <!-- Уровень 3: Руководитель Таможенно-экспедиторского отдела -->
+    <div class="org-level">
+      <div class="org-node dept-head">
+        <div class="node-role">Уровень 3 — Руководитель отдела</div>
+        <div class="node-title">Таможенно-экспедиторский отдел</div>
+        <div class="node-head">Руководитель отдела: ______</div>
+        <div class="node-function">
+          Единый центр ответственности за таможенное оформление, внутрипортовые операции и экспедирование грузов клиентов ТЛЦ.
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-v"></div>
+
+    <!-- Разделительная линия -->
+    <div class="connector-h-wrap" style="height:2px">
+      <div class="connector-h" style="left:16.67%; right:16.67%;"></div>
+    </div>
+
+    <!-- Три вертикальных линии к трём подотделам -->
+    <div class="connector-h-wrap" style="height:30px">
+      <div class="connector-drop" style="left:16.67%;"></div>
+      <div class="connector-drop" style="left:50%;"></div>
+      <div class="connector-drop" style="left:83.33%;"></div>
+    </div>
+
+    <!-- Уровень 4: Три подотдела -->
+    <div class="org-level">
+
+      <!-- 1. Таможенное оформление -->
+      <div class="org-node sub-dept">
+        <div class="node-role">1. Подотдел</div>
+        <div class="node-title">Отдел таможенного оформления и ВЭД</div>
+        <div class="node-head">Руководитель: ______</div>
+        <div class="node-function">
+          Декларирование, выпуски, управление таможенными рисками, взаимодействие с ФТС, СВХ и брокерами.
+        </div>
+        <div class="node-staff">
+          <div class="node-staff-title">Состав отдела</div>
+          <ul>
+            <li>Ведущий специалист по таможенному оформлению</li>
+            <li>Декларант</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 2. Внутрипортовые операции -->
+      <div class="org-node sub-dept">
+        <div class="node-role">2. Подотдел</div>
+        <div class="node-title">Отдел внутрипортовых операций</div>
+        <div class="node-head">Руководитель: ______</div>
+        <div class="node-function">
+          Физические операции в порту: КФК, СКК, досмотры, перетарка, взаимодействие с терминалами.
+        </div>
+        <div class="node-staff">
+          <div class="node-staff-title">Состав отдела</div>
+          <ul>
+            <li>Досмотровый специалист</li>
+            <li>Досмотровый специалист</li>
+            <li>Досмотровый специалист</li>
+            <li>Специалист по фито- и ветконтролю</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Экспедирование и линейные операции -->
+      <div class="org-node sub-dept">
+        <div class="node-role">3. Подотдел</div>
+        <div class="node-title">Отдел экспедирования и линейных операций</div>
+        <div class="node-head">Руководитель: ______</div>
+        <div class="node-function">
+          Клиентский сервис, контроль вывоза (СПб / ДВ), работа с Линейным отделом.
+        </div>
+        <div class="node-staff">
+          <div class="node-staff-title">Состав отдела</div>
+          <ul>
+            <li>Менеджер экспедиторского отдела</li>
+            <li>Менеджер экспедиторского отдела</li>
+            <li>Менеджер по работе с клиентами</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Вложенный подотдел 2.1 -->
+    <div class="connector-h-wrap" style="height:30px; margin-top:10px">
+      <div class="connector-drop" style="left:50%;"></div>
+    </div>
+
+    <div class="org-level">
+      <div class="org-node sub-sub-dept">
+        <div class="node-role">2.1. Подчинённый подотдел</div>
+        <div class="node-title">Отдел судового агентирования и портового экспедирования</div>
+        <div class="node-head">Руководитель: _____</div>
+        <div class="node-function">
+          Агентирование судов, работа с морской линией, портовые документы, взаимодействие с капитанами и портовыми властями.
+        </div>
+        <div class="node-staff">
+          <div class="node-staff-title">Состав отдела</div>
+          <ul>
+            <li>Менеджер отдела судового агентирования и портового экспедирования</li>
+            <li>Менеджер отдела судового агентирования и портового экспедирования</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ЛЕГЕНДА -->
+  <div class="legend">
+    <h3>Условные обозначения</h3>
+    <div class="legend-items">
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:linear-gradient(135deg,#094B9F,#5381BC); border-color:#094B9F"></div>
+        <span>Топ-менеджмент компании</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#094B9F; border-color:#094B9F"></div>
+        <span>Руководитель отдела</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#f0f5fc; border-color:#5381BC"></div>
+        <span>Подотделы (1-й уровень)</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-swatch" style="background:#fff8e8; border-color:#d0a054"></div>
+        <span>Вложенные подотделы (2-й уровень)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    ООО «Транспортно-Логистический центр» · Санкт-Петербург · t-lc.ru · 8 (812) 401-64-00
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     СТРАНИЦА 2 — КЛЮЧЕВЫЕ ПРОЦЕССЫ
+════════════════════════════════════════════════════════════ -->
+<div class="page process-page">
+
+  <div class="doc-header">
+    <div class="doc-header-logo">
+      <img src="https://t-lc.ru/local/templates/tlc/images/logo-new.svg" alt="ТЛЦ" style="height:54px" onerror="this.style.display='none'">
+      <div>
+        <div class="company-tlc">ТЛЦ</div>
+        <div class="company-full">Транспортно-Логистический Центр</div>
+      </div>
+    </div>
+    <div class="doc-header-meta">
+      Ключевые процессы<br>
+      Таможенно-экспедиторский отдел<br>
+      г. Санкт-Петербург
+    </div>
+  </div>
+
+  <h1 class="doc-main-title">Ключевые процессы отдела</h1>
+  <h2 class="doc-subtitle">Регламент взаимодействия и SLA</h2>
+
+  <div class="process-section" style="border-top:none; margin-top:0; padding-top:0">
+
+    <h3>Процесс 1. Работа по заявкам: Экспедирование ↔ Внутрипортовые операции (SLA)</h3>
+    <p>Для исключения хаоса и «устных» поручений внедряется система внутренних сервисных заявок (SLA) в 1С / Битрикс24.</p>
+    <ol>
+      <li><strong>Инициация.</strong> Менеджер отдела экспедирования (Пантелеева Д., Филиппов И.) фиксирует прибытие груза и необходимость доп. операций (досмотр, КФК, СКК, получение штампов).</li>
+      <li><strong>Создание заявки.</strong> Экспедитор формирует в 1С «Заявку на внутрипортовое обслуживание» с указанием: № контейнера, судно, требуемая операция, срок готовности; прикладывает сканы доверенностей и релизов.</li>
+      <li><strong>Акцепт (SLA 2 часа).</strong> Отдел внутрипортовых операций получает заявку, проверяет готовность терминала и наличие ресурсов, переводит статус в «В работе» или «Отклонено» (с указанием причины, например «нет допуска от таможни»).</li>
+      <li><strong>Исполнение.</strong> Сотрудники отдела (досмотровые специалисты) физически выполняют операцию, фиксируют результат (фотоотчёт, акты, штампы) и загружают в карточку заявки.</li>
+      <li><strong>Закрытие и биллинг.</strong> Экспедитор проверяет загруженные акты, закрывает заявку. На основании закрытой заявки 1С автоматически формирует счёт клиенту на доп. услуги.</li>
+    </ol>
+
+    <h3>Процесс 2. Работа с клиентом по заявке Линейного отдела</h3>
+    <p>Линейный отдел (продажи) продаёт клиенту комплексную ставку. Задача Таможенно-экспедиторского отдела — обеспечить прозрачный расчёт и качественное исполнение.</p>
+    <ol>
+      <li><strong>Запрос и расчёт.</strong> Линейный отдел получает запрос от клиента (импорт, транзит). Запрос передаётся в отделы экспедирования и таможенного оформления. В течение <strong>4 часов</strong> предоставляется расчёт локальных портовых и таможенных расходов (включая риски КФК / СКК).</li>
+      <li><strong>Согласование и договор.</strong> Линейный отдел утверждает ставку с клиентом. Отдел получает подтверждённую «Заявку на обслуживание» с зафиксированной маржой и условиями.</li>
+      <li><strong>Операционный старт.</strong> По мере движения судна отдел экспедирования ведёт клиента и информирует о статусах.</li>
+      <li><strong>Нештатные ситуации (эскалация).</strong> При задержке (срабатывание «Янтаря», отказ в выпуске и т. п.) экспедитор / таможенник в течение <strong>1 часа</strong> уведомляет Линейный отдел. Совместно с клиентом формируется план «Б».</li>
+      <li><strong>Финансы.</strong> Отдел экспедирования сверяет фактически понесённые расходы с заявленными и выставляет УПД.</li>
+    </ol>
+
+  </div>
+
+  <div class="doc-footer">
+    ООО «Транспортно-Логистический центр» · Санкт-Петербург · t-lc.ru · 8 (812) 401-64-00
+  </div>
+
+</div>
+
+</body>
+</html>
+· Санкт-Петербург · t-lc.ru · 8 (812) 401-64-00
+  </div>
+
+</div>
+
+</body>
+</html>
