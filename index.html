@@ -475,7 +475,7 @@
     <div class="field-row">
       <div class="field-label">№ Booking<span class="req">*</span></div>
       <div class="field-input-wrap">
-        <input type="text" id="booking" data-label="№ Booking" placeholder="e.g. BK-2024-001234">
+        <input type="text" id="booking" data-label="№ Booking" placeholder="SR12345">
         <div class="error-msg" id="err-booking">Only Latin characters allowed (A–Z, 0–9, spaces, punctuation).</div>
       </div>
     </div>
@@ -601,9 +601,9 @@
   <div class="card-body">
 
     <div class="field-row">
-      <div class="field-label">Goods description (per cntr)<span class="req">*</span></div>
+      <div class="field-label">Cargo Description per Container<span class="req">*</span></div>
       <div class="field-input-wrap">
-        <textarea id="goods-desc" data-label="Goods description" placeholder="Full cargo description as it should appear on BL..."></textarea>
+        <textarea id="goods-desc" data-label="Cargo Description per Container" placeholder="Cargo description as it should appear on BL..."></textarea>
         <div class="error-msg" id="err-goods-desc">Only Latin characters allowed.</div>
       </div>
     </div>
@@ -641,9 +641,9 @@
     </div>
 
     <div class="field-row">
-      <div class="field-label">BL notes</div>
+      <div class="field-label">General Cargo Description</div>
       <div class="field-input-wrap">
-        <textarea id="bl-notes" data-label="BL notes" placeholder="Any special notes for the Bill of Lading..."></textarea>
+        <textarea id="bl-notes" data-label="General Cargo Description" placeholder="General Cargo Description or any special notes for the BL"></textarea>
         <div class="error-msg" id="err-bl-notes">Only Latin characters allowed.</div>
       </div>
     </div>
@@ -694,7 +694,7 @@
       <div class="field-input-wrap">
         <div class="input-with-btn">
           <div style="flex:1">
-            <input type="text" id="eori" data-label="EORI" placeholder="например NL869139630" style="text-transform:uppercase">
+            <input type="text" id="eori" data-label="EORI" placeholder="NL869139630" style="text-transform:uppercase">
             <div class="hint">Формат: 2-буквенный код страны + до 15 буквенно-цифровых символов (например NL869139630, DE123456789)</div>
             <div class="error-msg" id="err-eori">При заполнении должны использоваться только латинские символы.</div>
             <div class="eori-status" id="eori-status"></div>
@@ -1121,9 +1121,9 @@ function exportToExcel() {
     ['Notify email',                  val('notify-email')],
     ['Notify tel',                    val('notify-tel')],
     ['Notify TAX ID',                val('notify-tax')],
-    ['Goods description (per cntr)', val('goods-desc')],
+    ['Cargo Description per Container', val('goods-desc')],
     ['Package type',                  val('pkg-type')],
-    ['BL notes',                      val('bl-notes')],
+    ['General Cargo Description',    val('bl-notes')],
     ['BL type',                       val('bl-type')],
     ['Liner terms',                   val('liner-terms')],
     ['HS code',                       val('hs-code')],
